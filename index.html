@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TIZGIN — Автоматизация заявок, продаж и учёта для бизнеса в Кыргызстане</title>
+  <title>TIZGIN — Автоматизация заявок, прайсов и продаж для бизнеса в КР</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-soft: #f8fafc;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
       --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --primary: #0f172a;
-      --accent: #0284c7;
-      --accent-soft: #e0f2fe;
-      --wa: #16a34a;
-      --wa-dark: #075e54;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --accent-soft: #dcfce7;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --good-bg: #f0fdf4;
+      --good-border: #bbf7d0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
       --radius: 16px;
     }
 
@@ -31,13 +35,18 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      color: var(--text);
       background: var(--bg);
+      color: var(--text);
       line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .container {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
@@ -47,60 +56,54 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav {
+    .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
-      gap: 16px;
+      gap: 14px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 8px 0;
     }
 
-    .logo {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
+    .brand {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.02em;
     }
 
-    .logo-badge {
-      background: var(--text);
-      color: #fff;
+    .brand-tag {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.06em;
+      background: var(--text);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .nav-links {
       display: flex;
-      gap: 24px;
       align-items: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-muted);
+      gap: 18px;
       font-size: 14px;
+      color: var(--muted);
       font-weight: 500;
-      transition: color 0.15s;
     }
 
     .nav-links a:hover {
       color: var(--text);
     }
 
-    .nav-actions {
+    .nav-right {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -108,22 +111,21 @@
 
     .lang-switch {
       display: inline-flex;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface-soft);
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 5px 10px;
-      border-radius: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      color: var(--text-muted);
-      transition: all 0.15s;
+      color: var(--muted);
     }
 
     .lang-btn.active {
@@ -136,198 +138,211 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
-      font-weight: 600;
-      font-size: 15px;
-      text-decoration: none;
-      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
       border: 1px solid transparent;
-      transition: all 0.18s;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 10px;
     }
 
     .btn-primary {
-      background: var(--text);
+      background: var(--accent);
       color: #fff;
     }
 
     .btn-primary:hover {
-      background: #1e293b;
-    }
-
-    .btn-wa {
-      background: var(--wa);
-      color: #fff;
-    }
-
-    .btn-wa:hover {
-      background: #15803d;
+      background: var(--accent-dark);
     }
 
     .btn-outline {
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
-      border-color: var(--border);
+      border-color: var(--line);
     }
 
     .btn-outline:hover {
-      border-color: var(--text);
+      background: var(--surface-soft);
     }
 
     /* HERO */
     .hero {
-      padding: 72px 0 64px;
-      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
+      padding: 44px 0 36px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
+      gap: 28px;
+      align-items: start;
     }
 
     .pill {
       display: inline-block;
       background: var(--accent-soft);
-      color: #0369a1;
-      font-size: 13px;
+      color: var(--accent-dark);
+      font-size: 12px;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 40px;
+      font-size: clamp(28px, 4vw, 42px);
       line-height: 1.15;
+      margin-bottom: 14px;
       letter-spacing: -0.02em;
-      margin-bottom: 18px;
     }
 
     .hero-sub {
-      font-size: 17px;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      max-width: 600px;
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 22px;
+      max-width: 620px;
     }
 
-    .hero-cta {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
-    .hero-metrics {
+    .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
     }
 
-    .metric strong {
-      display: block;
-      font-size: 20px;
+    .stat-num {
+      font-weight: 800;
+      font-size: 18px;
       color: var(--text);
     }
 
-    .metric span {
-      font-size: 13px;
-      color: var(--text-muted);
+    .stat-desc {
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .hero-card {
-      background: #fff;
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
-    .hero-card h3 {
-      font-size: 16px;
-      margin-bottom: 14px;
+    .hero-card-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    .flow-step {
+    .live-dot {
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    .step-item {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
       display: flex;
       gap: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--bg-soft);
-      margin-bottom: 10px;
-      font-size: 14px;
+      align-items: flex-start;
     }
 
-    .flow-step:last-child {
+    .step-item:last-child {
       margin-bottom: 0;
     }
 
-    .flow-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+    .step-num {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 999px;
       background: var(--text);
       color: #fff;
+      font-size: 12px;
       font-weight: 700;
-      font-size: 13px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+    }
+
+    .step-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .step-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     /* SECTIONS */
     section {
-      padding: 72px 0;
+      padding: 44px 0;
     }
 
     .section-head {
       text-align: center;
       max-width: 720px;
-      margin: 0 auto 44px;
+      margin: 0 auto 28px;
     }
 
     .section-head h2 {
-      font-size: 32px;
+      font-size: clamp(24px, 3vw, 32px);
       line-height: 1.2;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .section-head p {
-      color: var(--text-muted);
-      font-size: 16px;
+      color: var(--muted);
+      font-size: 15px;
     }
 
-    /* NICHES */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
     .card {
-      background: #fff;
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 26px;
-      transition: transform 0.15s, box-shadow 0.15s;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    .card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.12);
     }
 
     .card-icon {
-      font-size: 26px;
-      margin-bottom: 12px;
+      font-size: 24px;
+      margin-bottom: 10px;
     }
 
     .card h3 {
@@ -336,385 +351,308 @@
     }
 
     .card p {
+      color: var(--muted);
       font-size: 14px;
-      color: var(--text-muted);
     }
 
-    /* LIVE CASE DORDOI */
+    /* CASE SECTION */
     .case-section {
-      background: var(--bg-soft);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
     .case-grid {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 28px;
-      align-items: stretch;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
     }
 
     .case-compare {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 14px;
     }
 
-    .compare-block {
-      padding-bottom: 18px;
-      margin-bottom: 18px;
-      border-bottom: 1px dashed #cbd5e1;
+    .compare-box {
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--line);
     }
 
-    .compare-block:last-of-type {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
+    .compare-box.bad {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
     }
 
-    .compare-title {
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 8px;
+    .compare-box.good {
+      background: var(--good-bg);
+      border-color: var(--good-border);
     }
 
-    .compare-list {
+    .compare-box h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .compare-box ul {
       padding-left: 18px;
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--text);
     }
 
-    .compare-list li {
+    .compare-box li {
       margin-bottom: 6px;
     }
 
-    .wa-box {
-      background: #efeae2;
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    .compare-box li:last-child {
+      margin-bottom: 0;
     }
 
-    .wa-header {
-      background: var(--wa-dark);
-      color: #fff;
-      padding: 14px 18px;
+    .chat-demo {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .chat-top {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
 
-    .wa-title {
-      font-weight: 700;
-      font-size: 15px;
+    .chat-top strong {
+      font-size: 14px;
+      display: block;
     }
 
-    .wa-status {
+    .chat-sub {
       font-size: 12px;
-      color: #a7f3d0;
+      color: var(--muted);
     }
 
-    .wa-toggle button {
+    .mini-lang {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .mini-lang button {
       border: none;
-      border-radius: 6px;
-      padding: 5px 10px;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 8px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      color: var(--muted);
     }
 
-    .wa-body {
-      padding: 18px;
+    .mini-lang button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .chat-body {
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 14px;
+      min-height: 220px;
     }
 
-    .msg-client {
-      align-self: flex-end;
-      background: #dcf8c6;
-      color: #111827;
-      padding: 10px 14px;
-      border-radius: 12px 12px 2px 12px;
-      max-width: 82%;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .msg-bot {
-      align-self: flex-start;
-      background: #ffffff;
-      color: #111827;
-      padding: 10px 14px;
-      border-radius: 12px 12px 12px 2px;
+    .msg {
       max-width: 86%;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
     }
 
-    .msg-time {
-      font-size: 11px;
-      color: #64748b;
-      text-align: right;
-      margin-top: 4px;
+    .msg.in {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
     }
 
-    .msg-sys {
-      align-self: center;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 12px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      text-align: center;
-      border: 1px solid #fde68a;
+    .msg.out {
+      align-self: flex-end;
+      background: var(--accent-soft);
+      color: #052e16;
     }
 
     /* PRICING */
-    .price-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    .price-card.featured {
-      border: 2px solid var(--text);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
-    }
-
-    .badge-top {
-      position: absolute;
-      top: -12px;
-      right: 20px;
-      background: var(--text);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .price-val {
-      font-size: 30px;
+    .price-main {
+      font-size: 26px;
       font-weight: 800;
-      margin: 12px 0 4px;
+      margin: 6px 0 4px;
+      color: var(--text);
     }
 
     .price-sub {
       font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 18px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
     }
 
-    .price-list {
-      list-style: none;
-      margin-bottom: 24px;
-      font-size: 14px;
+    .card .btn {
+      margin-top: 16px;
+      width: 100%;
     }
 
-    .price-list li {
-      padding: 7px 0;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .price-list li:last-child {
-      border-bottom: none;
-    }
-
-    /* CONTACT */
-    .cta-box {
+    /* FOOTER */
+    footer {
       background: var(--text);
       color: #fff;
-      border-radius: 20px;
-      padding: 44px 32px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      align-items: center;
+      padding: 36px 0 24px;
+      margin-top: 24px;
     }
 
-    .cta-box p {
-      color: #cbd5e1;
-      margin-top: 10px;
-    }
-
-    .lead-form {
-      background: #fff;
-      color: var(--text);
-      padding: 24px;
-      border-radius: 16px;
+    .footer-box {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .lead-form input,
-    .lead-form select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-box h2 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .footer-box p {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
+      padding-top: 18px;
+      font-size: 13px;
+      color: #94a3b8;
     }
 
     /* FLOATING WIDGET */
-    .widget-btn {
+    .fab-btn {
       position: fixed;
       right: 20px;
       bottom: 20px;
-      z-index: 90;
-      background: var(--text);
-      color: #fff;
-      border: none;
+      width: 54px;
+      height: 54px;
       border-radius: 999px;
-      padding: 14px 20px;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 24px;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      z-index: 50;
     }
 
     .widget-panel {
+      display: none;
       position: fixed;
       right: 20px;
-      bottom: 78px;
-      width: 340px;
-      max-width: calc(100vw - 40px);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
-      z-index: 95;
+      bottom: 84px;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+      z-index: 50;
       overflow: hidden;
-      display: none;
-      flex-direction: column;
     }
 
     .widget-panel.open {
-      display: flex;
+      display: block;
     }
 
     .widget-head {
       background: var(--text);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      font-weight: 700;
     }
 
-    .widget-messages {
+    .widget-head strong {
+      font-size: 14px;
+      display: block;
+    }
+
+    .widget-mini {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .widget-close {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .widget-body {
       padding: 14px;
-      height: 240px;
-      overflow-y: auto;
-      background: #f8fafc;
+    }
+
+    .widget-body p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .chip-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 13px;
     }
 
-    .w-msg {
+    .chip {
+      text-align: left;
       padding: 9px 12px;
-      border-radius: 12px;
-      max-width: 85%;
-    }
-
-    .w-bot {
-      background: #fff;
-      border: 1px solid var(--border);
-      align-self: flex-start;
-    }
-
-    .w-user {
-      background: var(--text);
-      color: #fff;
-      align-self: flex-end;
-    }
-
-    .widget-quick {
-      padding: 8px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      border-top: 1px solid var(--border);
-      background: #fff;
-    }
-
-    .widget-quick button {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .widget-input {
-      display: flex;
-      border-top: 1px solid var(--border);
-    }
-
-    .widget-input input {
-      flex: 1;
-      border: none;
-      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
       font-size: 13px;
-      outline: none;
-    }
-
-    .widget-input button {
-      border: none;
-      background: var(--wa);
-      color: #fff;
-      padding: 0 14px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
+      color: var(--text);
     }
 
-    @media (max-width: 860px) {
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
       .hero-grid,
       .case-grid,
-      .cta-box {
+      .grid-3 {
         grid-template-columns: 1fr;
       }
+
       .nav-links {
         display: none;
-      }
-      h1 {
-        font-size: 31px;
       }
     }
   </style>
@@ -723,22 +661,26 @@
 
   <!-- HEADER -->
   <header>
-    <div class="container nav">
-      <a href="#" class="logo">TIZGIN <span class="logo-badge">B2B KG</span></a>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span>TIZGIN</span>
+        <span class="brand-tag">B2B KG</span>
+      </a>
 
       <nav class="nav-links">
         <a href="#niches" data-i18n="nav_niches">Кому подходит</a>
         <a href="#live-case" data-i18n="nav_case">Кейс «Дордой»</a>
-        <a href="#pricing" data-i18n="nav_pricing">Тарифы</a>
-        <a href="#contact" data-i18n="nav_contact">Контакты</a>
+        <a href="#why-tizgin" data-i18n="nav_why">Отличия</a>
+        <a href="#pricing" data-i18n="nav_price">Тарифы</a>
+        <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
       </nav>
 
-      <div class="nav-actions">
+      <div class="nav-right">
         <div class="lang-switch">
-          <button type="button" class="lang-btn active" id="site-ru" onclick="setSiteLang('ru')">RU</button>
-          <button type="button" class="lang-btn" id="site-kg" onclick="setSiteLang('kg')">KG</button>
+          <button type="button" class="lang-btn active" id="topBtnRu" onclick="setLang('ru')">RU</button>
+          <button type="button" class="lang-btn" id="topBtnKg" onclick="setLang('kg')">KG</button>
         </div>
-        <a href="https://wa.me/996550518555" target="_blank" class="btn btn-wa" style="padding: 9px 14px; font-size: 13px;">WhatsApp</a>
+        <a class="btn btn-primary btn-sm" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D0%BF%D0%BE%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20TIZGIN" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </header>
@@ -747,96 +689,6 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill" data-i18n="hero_pill">Бишкек и регионы КР • WhatsApp, Instagram, Telegram</span>
-        <h1 data-i18n="hero_title">Автоматизируем приём заявок, расчёт цен и учёт остатков без потери клиентов</h1>
-        <p class="hero-sub" data-i18n="hero_sub">
-          Гибридные системы для торговли, оптовых баз, магазинов на Дордое и карго: точный код отвечает за прайсы, размеры и таблицы, а ИИ — за живой диалог 24/7 на кыргызском и русском.
-        </p>
-        <div class="hero-cta">
-          <a href="https://wa.me/996550518555?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0%D1%82%D1%81%D1%8B%D0%B7%D0%B1%D1%8B!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8E%20TIZGIN" target="_blank" class="btn btn-wa" data-i18n="hero_btn_wa">
-            Обсудить задачу в WhatsApp
-          </a>
-          <a href="#live-case" class="btn btn-outline" data-i18n="hero_btn_case">Посмотреть пример из торговли</a>
-        </div>
+        <span class="pill" data-i18n="hero_pill">Би
+    
 
-        <div class="hero-metrics">
-          <div class="metric">
-            <strong>5–7 дней</strong>
-            <span data-i18n="metric_1">запуск готовой системы под ваш прайс</span>
-          </div>
-          <div class="metric">
-            <strong>RU + KG</strong>
-            <span data-i18n="metric_2">грамотный кыргызский и русский языки</span>
-          </div>
-          <div class="metric">
-            <strong>0 ошибок</strong>
-            <span data-i18n="metric_3">в ценах, размерах и расчёте доставки</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <h3>
-          <span data-i18n="card_title">Как TIZGIN снимает рутину</span>
-          <span style="font-size: 12px; color: #16a34a;">● 24/7</span>
-        </h3>
-        <div class="flow-step">
-          <div class="flow-num">1</div>
-          <div>
-            <strong data-i18n="step1_t">Мгновенный ответ в мессенджере</strong>
-            <div style="color: var(--text-muted); font-size: 13px;" data-i18n="step1_d">Клиент пишет из рекламы или каталога — бот за 8 секунд уточняет товар, размер, объём или город.</div>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">2</div>
-          <div>
-            <strong data-i18n="step2_t">Сверка с таблицей и точный расчёт</strong>
-            <div style="color: var(--text-muted); font-size: 13px;" data-i18n="step2_d">Подтягивает цены из Google Таблиц / МойСклад, считает опт, розницу и доставку по Бишкеку или регионам.</div>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">3</div>
-          <div>
-            <strong data-i18n="step3_t">Готовая заявка продавцу / на склад</strong>
-            <div style="color: var(--text-muted); font-size: 13px;" data-i18n="step3_d">Менеджер получает сформированный заказ в Telegram и подтверждает физический остаток до выезда клиента.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NICHES -->
-  <section id="niches">
-    <div class="container">
-      <div class="section-head">
-        <h2 data-i18n="niches_title">Для кого мы делаем решения</h2>
-        <p data-i18n="niches_sub">Мы специализируемся на реальной торговле и логистике, где важны скорость ответа, точность цифр и порядок в заказах.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-icon">🏪</div>
-          <h3 data-i18n="n1_t">Магазины и точки на рынках (Дордой, Кудайберген)</h3>
-          <p data-i18n="n1_d">Ковры, текстиль, одежда, обувь, автозапчасти, техника. Бот сам отвечает по размерам, расцветкам, ценам, адресу контейнера и доставке.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">📦</div>
-          <h3 data-i18n="n2_t">Оптовая торговля и дистрибуция</h3>
-          <p data-i18n="n2_d">Приём оптовых заявок из регионов (Нарын, Ош, Каракол, Талас), оптовые градации цен, автосборка накладных в Google Таблицы без ошибок оператора.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🚚</div>
-          <h3 data-i18n="n3_t">Карго, байеры и доставка из Китая</h3>
-          <p data-i18n="n3_d">Калькулятор веса и стоимости доставки, проверка статусов и трек-кодов, приём ссылок на выкуп с 1688/Taobao в WhatsApp и Telegram.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE CASE: DORDOI / TRADE -->
-  <section id="live-case" class="case-section">
-    <div class="container">
-      <div class="section-head">
-        <span class="pill" data-i18n="case_pill">Реальный кейс • Бишкек / Рынок «Дордой»</span>
-        <h2 data-i18n="case_title">Как TIZGIN спасает продажи в магазинах и оптовой торговле</h2>
-        <p data-i18n="case_s
