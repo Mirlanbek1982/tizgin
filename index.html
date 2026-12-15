@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TIZGIN — Автоматизация заявок, прайсов и продаж для бизнеса в КР</title>
+  <title>TIZGIN — Автоматизация заказов, прайсов и остатков для торговли в Бишкеке</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
-      --accent: #16a34a;
-      --accent-dark: #15803d;
-      --accent-soft: #dcfce7;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --good-bg: #f0fdf4;
-      --good-border: #bbf7d0;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --bg: #0b0f17;
+      --bg-soft: #121826;
+      --card: #161e2e;
+      --card-hover: #1c263b;
+      --border: #26324a;
+      --text: #f3f6fc;
+      --muted: #9fb0cc;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #f87171;
       --radius: 16px;
+      --max-w: 1140px;
     }
 
     * {
@@ -38,6 +38,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
+      overflow-x: hidden;
     }
 
     a {
@@ -47,63 +48,63 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* HEADER */
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.92);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       min-height: 68px;
       flex-wrap: wrap;
-      padding: 8px 0;
+      padding: 10px 0;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 19px;
-      letter-spacing: 0.02em;
+      font-size: 20px;
+      letter-spacing: 0.04em;
     }
 
-    .brand-tag {
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
       font-size: 11px;
       font-weight: 700;
-      background: var(--text);
-      color: #fff;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 999px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 14px;
+      gap: 20px;
       color: var(--muted);
-      font-weight: 500;
+      font-size: 14px;
     }
 
     .nav-links a:hover {
       color: var(--text);
     }
 
-    .nav-right {
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -111,40 +112,64 @@
 
     .lang-switch {
       display: inline-flex;
-      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 2px;
-      background: var(--surface-soft);
+      padding: 3px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
       color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
     .lang-btn.active {
       background: var(--text);
-      color: #fff;
+      color: var(--bg);
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 12px 20px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 14px;
-      border: 1px solid transparent;
+      font-size: 15px;
       cursor: pointer;
-      transition: 0.2s ease;
+      border: 1px solid transparent;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06210f;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--bg-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--card);
     }
 
     .btn-sm {
@@ -153,504 +178,383 @@
       border-radius: 10px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dark);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--line);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-soft);
-    }
-
-    /* HERO */
+    /* Hero */
     .hero {
-      padding: 44px 0 36px;
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 45%);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: start;
+      gap: 32px;
+      align-items: center;
     }
 
-    .pill {
-      display: inline-block;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(28px, 4vw, 42px);
+      font-size: clamp(28px, 4vw, 44px);
       line-height: 1.15;
-      margin-bottom: 14px;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 16px;
     }
 
     .hero-sub {
       color: var(--muted);
-      font-size: 16px;
-      margin-bottom: 22px;
+      font-size: 17px;
+      margin-bottom: 24px;
       max-width: 620px;
     }
 
-    .hero-actions {
+    .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
-    .hero-stats {
+    .hero-points {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
+      gap: 12px;
     }
 
-    .stat-num {
-      font-weight: 800;
-      font-size: 18px;
+    .point-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .point-box strong {
+      display: block;
+      font-size: 16px;
       color: var(--text);
+      margin-bottom: 2px;
     }
 
-    .stat-desc {
-      font-size: 12px;
+    .point-box span {
+      font-size: 13px;
       color: var(--muted);
     }
 
     .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      padding: 22px;
     }
 
-    .hero-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .hero-card h3 {
+      font-size: 18px;
       margin-bottom: 14px;
-      font-size: 14px;
-      font-weight: 700;
     }
 
-    .live-dot {
-      color: var(--accent);
-      font-size: 12px;
+    .pain-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .step-item {
-      background: var(--surface-soft);
+    .pain-list li {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .step-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .step-num {
-      min-width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: var(--text);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .step-item strong {
-      display: block;
+      padding: 11px 13px;
       font-size: 14px;
-      margin-bottom: 2px;
     }
 
-    .step-item span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
+    .pain-list li span {
+      color: var(--accent);
+      font-weight: 700;
     }
 
-    /* SECTIONS */
+    /* Sections */
     section {
-      padding: 44px 0;
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-head {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 28px;
+      max-width: 740px;
+      margin-bottom: 30px;
     }
 
     .section-head h2 {
-      font-size: clamp(24px, 3vw, 32px);
+      font-size: clamp(24px, 3vw, 34px);
       line-height: 1.2;
       margin-bottom: 10px;
     }
 
     .section-head p {
       color: var(--muted);
-      font-size: 15px;
+      font-size: 16px;
     }
 
+    /* Grids & Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
 
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-    }
-
-    .card.featured {
-      border-color: var(--accent);
-      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.12);
-    }
-
-    .card-icon {
-      font-size: 24px;
-      margin-bottom: 10px;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* CASE SECTION */
-    .case-section {
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .case-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .case-compare {
-      display: flex;
-      flex-direction: column;
       gap: 14px;
     }
 
-    .compare-box {
-      border-radius: var(--radius);
-      padding: 18px;
-      border: 1px solid var(--line);
+    .card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
-    .compare-box.bad {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
     }
 
-    .compare-box.good {
-      background: var(--good-bg);
-      border-color: var(--good-border);
-    }
-
-    .compare-box h3 {
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-
-    .compare-box ul {
-      padding-left: 18px;
+    .card p, .card li {
+      color: var(--muted);
       font-size: 14px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Demo Chat */
+    .demo-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .scenario-tabs {
+      display: grid;
+      gap: 10px;
+    }
+
+    .scenario-btn {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
       color: var(--text);
+      padding: 15px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    .compare-box li {
-      margin-bottom: 6px;
+    .scenario-btn.active {
+      border-color: var(--accent);
+      background: var(--card-hover);
     }
 
-    .compare-box li:last-child {
-      margin-bottom: 0;
+    .scenario-btn strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
     }
 
-    .chat-demo {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
+    .scenario-btn span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .chat-box {
+      background: #0e141f;
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
     }
 
-    .chat-top {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 16px;
+    .chat-header {
+      background: var(--card);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .chat-top strong {
-      font-size: 14px;
-      display: block;
-    }
-
-    .chat-sub {
+    .chat-status {
       font-size: 12px;
-      color: var(--muted);
-    }
-
-    .mini-lang {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--surface-soft);
-      padding: 3px;
-      border-radius: 10px;
-    }
-
-    .mini-lang button {
-      border: none;
-      background: transparent;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
+      color: var(--accent);
       font-weight: 700;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .mini-lang button.active {
-      background: var(--accent);
-      color: #fff;
     }
 
     .chat-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 220px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      min-height: 290px;
     }
 
     .msg {
-      max-width: 86%;
-      padding: 10px 13px;
+      max-width: 85%;
+      padding: 11px 14px;
       border-radius: 14px;
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.45;
     }
 
-    .msg.in {
-      align-self: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--text);
+    .msg.client {
+      justify-self: end;
+      background: #1d4ed8;
+      color: #fff;
+      border-bottom-right-radius: 4px;
     }
 
-    .msg.out {
-      align-self: flex-end;
+    .msg.bot {
+      justify-self: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.system {
+      justify-self: center;
       background: var(--accent-soft);
-      color: #052e16;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      max-width: 95%;
     }
 
-    /* PRICING */
-    .price-main {
-      font-size: 26px;
-      font-weight: 800;
-      margin: 6px 0 4px;
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 700;
       color: var(--text);
     }
 
-    .price-sub {
-      font-size: 13px;
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-tizgin {
+      background: rgba(34, 197, 94, 0.07);
+    }
+
+    .badge-good {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .badge-warn {
+      color: var(--amber);
       font-weight: 600;
-      color: var(--accent-dark);
-      margin-bottom: 12px;
     }
 
-    .card .btn {
-      margin-top: 16px;
-      width: 100%;
+    /* Pricing */
+    .price-card {
+      position: relative;
     }
 
-    /* FOOTER */
-    footer {
-      background: var(--text);
-      color: #fff;
-      padding: 36px 0 24px;
-      margin-top: 24px;
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.3);
     }
 
-    .footer-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    .price-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 6px 0;
     }
 
-    .footer-box h2 {
-      font-size: 22px;
-      margin-bottom: 6px;
-    }
-
-    .footer-box p {
-      color: #cbd5e1;
-      font-size: 14px;
-    }
-
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 18px;
+    .price-note {
       font-size: 13px;
-      color: #94a3b8;
-    }
-
-    /* FLOATING WIDGET */
-    .fab-btn {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      width: 54px;
-      height: 54px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-size: 24px;
-      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
-      cursor: pointer;
-      z-index: 50;
-    }
-
-    .widget-panel {
-      display: none;
-      position: fixed;
-      right: 20px;
-      bottom: 84px;
-      width: 320px;
-      max-width: calc(100vw - 32px);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
-      z-index: 50;
-      overflow: hidden;
-    }
-
-    .widget-panel.open {
-      display: block;
-    }
-
-    .widget-head {
-      background: var(--text);
-      color: #fff;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .widget-head strong {
-      font-size: 14px;
-      display: block;
-    }
-
-    .widget-mini {
-      font-size: 11px;
-      color: #cbd5e1;
-    }
-
-    .widget-close {
-      border: none;
-      background: transparent;
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .widget-body {
-      padding: 14px;
-    }
-
-    .widget-body p {
-      font-size: 13px;
-      color: var(--muted);
+      color: var(--accent);
+      font-weight: 600;
       margin-bottom: 10px;
     }
 
-    .chip-list {
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-grid {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
-    .chip {
-      text-align: left;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .chip:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .case-grid,
-      .grid-3 {
+    @media (max-width: 920px) {
+      .hero-grid, .demo-wrap {
         grid-template-columns: 1fr;
       }
-
+      .grid-3, .grid-4, .hero-points {
+        grid-template-columns: 1fr;
+      }
       .nav-links {
         display: none;
       }
@@ -659,519 +563,654 @@
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand">
+    <div class="container nav">
+      <a href="#top" class="brand">
         <span>TIZGIN</span>
-        <span class="brand-tag">B2B KG</span>
+        <span class="brand-badge">B2B KG</span>
       </a>
 
       <nav class="nav-links">
         <a href="#niches" data-i18n="nav_niches">Кому подходит</a>
-        <a href="#live-case" data-i18n="nav_case">Кейс «Дордой»</a>
-        <a href="#why-tizgin" data-i18n="nav_why">Отличия</a>
-        <a href="#pricing" data-i18n="nav_price">Тарифы</a>
-        <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+        <a href="#demo" data-i18n="nav_demo">Живой пример</a>
+        <a href="#compare" data-i18n="nav_compare">Отличия</a>
+        <a href="#pricing" data-i18n="nav_pricing">Тарифы</a>
+        <a href="#contact" data-i18n="nav_contact">Контакты</a>
       </nav>
 
-      <div class="nav-right">
-        <div class="lang-switch">
-          <button type="button" class="lang-btn active" id="topBtnRu" onclick="setLang('ru')">RU</button>
-          <button type="button" class="lang-btn" id="topBtnKg" onclick="setLang('kg')">KG</button>
+      <div class="nav-actions">
+        <div class="lang-switch" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="kg">KG</button>
         </div>
-        <a class="btn btn-primary btn-sm" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D0%BF%D0%BE%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20TIZGIN" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="headerWaBtn" class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20TIZGIN%20%D0%BD%D0%B0%2015%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%D1%85.">WhatsApp</a>
       </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="pill" data-i18n="hero_pill">Бишкек и регионы КР • WhatsApp, Instagram, Telegram</span>
-        <h1 data-i18n="hero_title">Точный цифровой продавец в мессенджерах — без выдуманных цен и рутины</h1>
-        <p class="hero-sub" data-i18n="hero_sub">Подключаем систему к вашим реальным Google Таблицам, прайсам и правилам торговли. Бот отвечает на кыргызском и русском, считает опт или доставку и передаёт готовую заявку менеджеру или продавцу.</p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20TIZGIN%20%D0%BD%D0%B0%2015%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%D1%85" target="_blank" rel="noopener" data-i18n="hero_cta1">Бесплатный тест на 15 товарах</a>
-          <a class="btn btn-outline" href="#live-case" data-i18n="hero_cta2">Посмотреть пример из торговли</a>
-        </div>
-
-        <div class="hero-stats">
-          <div>
-            <div class="stat-num" data-i18n="st1_n">3–5 дней</div>
-            <div class="stat-desc" data-i18n="st1_d">запуск системы под ключ</div>
-          </div>
-          <div>
-            <div class="stat-num" data-i18n="st2_n">RU + KG</div>
-            <div class="stat-desc" data-i18n="st2_d">живой кыргызский и русский</div>
-          </div>
-          <div>
-            <div class="stat-num" data-i18n="st3_n">0 фантазий</div>
-            <div class="stat-desc" data-i18n="st3_d">расчёты по вашим таблицам</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <div class="hero-card-top">
-          <span data-i18n="hc_title">Как TIZGIN снимает рутину</span>
-          <span class="live-dot" data-i18n="hc_live">• 24/7</span>
-        </div>
-
-        <div class="step-item">
-          <span class="step-num">1</span>
-          <div>
-            <strong data-i18n="hs1_t">Мгновенный ответ в мессенджере</strong>
-            <span data-i18n="hs1_d">Клиент пишет из рекламы или каталога — бот быстро уточняет товар, размер, объём или город.</span>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <span class="step-num">2</span>
-          <div>
-            <strong data-i18n="hs2_t">Сверка с таблицей и точный расчёт</strong>
-            <span data-i18n="hs2_d">Берёт цены и остатки из Google Таблиц, считает розницу, опт или доставку по регионам КР.</span>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <span class="step-num">3</span>
-          <div>
-            <strong data-i18n="hs3_t">Готовая заявка продавцу / на склад</strong>
-            <span data-i18n="hs3_d">Формирует заявку и запрашивает подтверждение наличия до выезда клиента или отправки груза.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NICHES -->
-  <section id="niches">
-    <div class="container">
-      <div class="section-head">
-        <h2 data-i18n="niches_title">Для кого мы делаем решения</h2>
-        <p data-i18n="niches_sub">Мы специализируемся на реальной торговле и логистике, где важны скорость ответа, точность цифр и порядок в заказах.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <div class="card-icon">🏪</div>
-            <h3 data-i18n="n1_t">Магазины и точки на рынках (Дордой, Кудайберген)</h3>
-            <p data-i18n="n1_d">Ковры, текстиль, одежда, обувь, автозапчасти, техника. Бот сам отвечает по размерам, расцветкам, ценам, адресу контейнера и доставке.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-icon">📦</div>
-            <h3 data-i18n="n2_t">Оптовая торговля и дистрибуция</h3>
-            <p data-i18n="n2_d">Приём оптовых заявок из регионов (Нарын, Ош, Каракол, Талас), оптовые градации цен, автосборка накладных и заявок без ошибок оператора.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-icon">🚚</div>
-            <h3 data-i18n="n3_t">Карго, байеры и доставка из Китая</h3>
-            <p data-i18n="n3_d">Калькулятор веса и стоимости доставки, проверка статусов и трек-кодов, приём ссылок на выкуп с 1688/Taobao в WhatsApp и Telegram.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE CASE: DORDOI / TRADE -->
-  <section id="live-case" class="case-section">
-    <div class="container">
-      <div class="section-head">
-        <span class="pill" data-i18n="case_pill">Реальный кейс • Бишкек / Рынок «Дордой»</span>
-        <h2 data-i18n="case_title">Как TIZGIN спасает продажи в магазинах и оптовой торговле</h2>
-        <p data-i18n="case_sub">Пример того, как система работает в реальной торговле без потери заявок и путаницы в остатках.</p>
-      </div>
-
-      <div class="case-grid">
-        <div class="case-compare">
-          <div class="compare-box bad">
-            <h3 data-i18n="bad_title">Как обычно бывает без системы</h3>
-            <ul>
-              <li data-i18n="bad_1">Продавец на точке занят с покупателем — сообщения в WhatsApp и Instagram висят часами.</li>
-              <li data-i18n="bad_2">Клиент спрашивает цену, размер или доставку — пока отвечают, он покупает в другом месте.</li>
-              <li data-i18n="bad_3">Оптовые заказы и остатки путаются в тетрадях и чатах, менеджер вручную перебивает заявки.</li>
-            </ul>
-          </div>
-
-          <div class="compare-box good">
-            <h3 data-i18n="good_title">Как работает с TIZGIN</h3>
-            <ul>
-              <li data-i18n="good_1">Бот отвечает за секунды на русском или кыргызском и сверяет данные по таблице.</li>
-              <li data-i18n="good_2">Считает розницу, опт или доставку по заданным правилам без выдуманных цифр.</li>
-              <li data-i18n="good_3">Передаёт оформленную заявку в Telegram / таблицу и запрашивает подтверждение наличия у продавца.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="chat-demo">
-          <div class="chat-top">
-            <div>
-              <strong data-i18n="chat_header">Демо-диалог • Заказ с рынка «Дордой»</strong>
-              <div class="chat-sub" data-i18n="chat_sub">Переключите язык примера:</div>
-            </div>
-            <div class="mini-lang">
-              <button type="button" class="active" id="btnCaseRu" onclick="switchCaseLang('ru')">RU</button>
-              <button type="button" id="btnCaseKg" onclick="switchCaseLang('kg')">KG</button>
-            </div>
-          </div>
-          <div class="chat-body" id="caseChatBody"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY NOT GENERIC AI -->
-  <section id="why-tizgin">
-    <div class="container">
-      <div class="section-head">
-        <h2 data-i18n="why_title">Почему шаблонные ИИ-агенты часто подводят в торговле</h2>
-        <p data-i18n="why_sub">Мы не продаём «умную болталку» и сложную CRM — мы настраиваем точную логику под ваш реальный прайс и процессы.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <div class="card-icon">📊</div>
-            <h3 data-i18n="w1_t">Без выдуманных цен и остатков</h3>
-            <p data-i18n="w1_d">Система опирается на ваши таблицы и правила, а спорные моменты передаёт менеджеру — без фантазий от лица магазина.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-icon">🛠️</div>
-            <h3 data-i18n="w2_t">Настройка под ключ за 3–5 дней</h3>
-            <p data-i18n="w2_d">Не нужно самому разбираться в конструкторах и настройках: собираем и запускаем под ваши товары, опт и доставку.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-icon">🇰🇬</div>
-            <h3 data-i18n="w3_t">Живой кыргызский и русский</h3>
-            <p data-i18n="w3_d">Грамотные ответы на двух языках, учёт региональной доставки (Нарын, Ош, регионы КР) и понятный формат заявок.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <h2 data-i18n="price_title">Тарифы на запуск и сопровождение</h2>
-        <p data-i18n="price_sub">Перед оплатой сборки делаем бесплатный тест на 15 позициях вашего прайса за 24 часа.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <h3 data-i18n="p1_t">Старт • Магазин / Розница</h3>
-            <div class="price-main" data-i18n="p1_p">от 8 000 сом</div>
-            <div class="price-sub" data-i18n="p1_m">Сервер и ведение: от 2 500 сом/мес</div>
-            <p data-i18n="p1_d">1 мессенджер, ответы по прайсу и остаткам из Google Таблиц на RU/KG, передача заявок продавцу.</p>
-          </div>
-          <a class="btn btn-outline" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%A1%D1%82%D0%B0%D1%80%D1%82%20%D0%B2%20TIZGIN" target="_blank" rel="noopener" data-i18n="p_btn">Заказать тест</a>
-        </div>
-
-        <div class="card featured">
-          <div>
-            <h3 data-i18n="p2_t">Опт / Регионы / Карго</h3>
-            <div class="price-main" data-i18n="p2_p">от 18 000 сом</div>
-            <div class="price-sub" data-i18n="p2_m">Сервер и ведение: от 4 500 сом/мес</div>
-            <p data-i18n="p2_d">Несколько каналов, расчёт оптовых цен или веса/доставки, сборка сводок и заявок для склада/менеджера.</p>
-          </div>
-          <a class="btn btn-primary" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%9E%D0%BF%D1%82%2F%D0%9A%D0%B0%D1%80%D0%B3%D0%BE%20%D0%B2%20TIZGIN" target="_blank" rel="noopener" data-i18n="p_btn">Заказать тест</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <h3 data-i18n="p3_t">Индивидуальная система</h3>
-            <div class="price-main" data-i18n="p3_p">По ТЗ</div>
-            <div class="price-sub" data-i18n="p3_m">Сопровождение: по договорённости</div>
-            <p data-i18n="p3_d">Нестандартные процессы, несколько точек или складов, гибкая логика и интеграции под задачу бизнеса.</p>
-          </div>
-          <a class="btn btn-outline" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20TIZGIN" target="_blank" rel="noopener" data-i18n="p3_btn">Обсудить задачу</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTS / FOOTER -->
-  <footer id="contacts">
-    <div class="container">
-      <div class="footer-box">
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <h2 data-i18n="f_title">Бесплатный тест на 15 товарах за 24 часа</h2>
-          <p data-i18n="f_sub">Напишите в WhatsApp — разберём ваш процесс и соберём рабочий пример под ваш прайс.</p>
+          <div class="eyebrow" data-i18n="hero_eyebrow">Бишкек · Дордой · Опт · Регионы · Карго</div>
+          <h1 data-i18n="hero_title">Не тяжёлая CRM и не фантазирующий ИИ-бот — а точный приём заказов по вашим прайсам и остаткам</h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            Автоматизируем ответы в WhatsApp и Telegram на русском и кыргызском языках. Бот сверяется с вашими таблицами, принимает фото товара, считает опт и доставку в регионы — без лишних подписок и долгих внедрений.
+          </p>
+          <div class="hero-cta">
+            <a id="heroTestBtn" class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20TIZGIN%20%D0%BD%D0%B0%2015%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%D1%85.%20%D0%A1%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8E%20%D0%BF%D1%80%D0%B0%D0%B9%D1%81%20%D0%B8%D0%BB%D0%B8%20%D1%84%D0%BE%D1%82%D0%BE." data-i18n="hero_btn_main">
+              Проверить бесплатно на 15 товарах за 24 часа
+            </a>
+            <a href="#demo" class="btn btn-outline" data-i18n="hero_btn_demo">Посмотреть как отвечает</a>
+          </div>
+
+          <div class="hero-points">
+            <div class="point-box">
+              <strong data-i18n="pt1_t">24 часа</strong>
+              <span data-i18n="pt1_d">Бесплатный тест на 15 позициях вашего прайса</span>
+            </div>
+            <div class="point-box">
+              <strong data-i18n="pt2_t">5–7 дней</strong>
+              <span data-i18n="pt2_d">Запуск рабочей системы без ломки процессов</span>
+            </div>
+            <div class="point-box">
+              <strong data-i18n="pt3_t">0 выдумок</strong>
+              <span data-i18n="pt3_d">Цены и остатки строго из вашей таблицы</span>
+            </div>
+          </div>
         </div>
-        <div class="footer-actions">
-          <a class="btn btn-primary" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20TIZGIN" target="_blank" rel="noopener">WhatsApp +996 550 518 555</a>
+
+        <div class="hero-card">
+          <h3 data-i18n="card_pain_title">Знакомая ситуация в WhatsApp?</h3>
+          <ul class="pain-list">
+            <li data-i18n="pain_1"><span>«Сколько стоит?»</span> — клиент написал в обед, ответили вечером, он уже купил у соседа.</li>
+            <li data-i18n="pain_2"><span>Кидают фото товара</span> — менеджер тратит 15 минут на поиск цены, цвета и наличия на складе.</li>
+            <li data-i18n="pain_3"><span>Опт и регионы</span> — нужно вручную пересчитать коробку/линейку и отправку в Ош, Нарын или Каракол.</li>
+            <li data-i18n="pain_4"><span>Обычный ИИ-бот врёт</span> — путает цены, обещает товар, которого нет, и портит репутацию.</li>
+          </ul>
+          <a id="cardAuditBtn" class="btn btn-outline" style="width:100%;" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20TIZGIN%20%D1%80%D0%B5%D1%88%D0%B8%D1%82%20%D0%BD%D0%B0%D1%88%D0%B8%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B8%20%D0%B2%20WhatsApp." data-i18n="card_pain_btn">
+            Разобрать мою задачу в WhatsApp
+          </a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© TIZGIN • Бишкек, Кыргызстан</span>
-        <span>+996 550 518 555</span>
+    </section>
+
+    <!-- NICHES -->
+    <section id="niches">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="niches_title">Сделано для реальной торговли, а не для абстрактных «воронок»</h2>
+          <p data-i18n="niches_sub">Мы сами работали с оптом, региональными поставками и закупками — поэтому настраиваем логику под ваши реальные таблицы, артикулы и условия доставки.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <span class="card-tag" data-i18n="n1_tag">Точки и розница · Дордой</span>
+              <h3 data-i18n="n1_t">Магазины и контейнеры</h3>
+              <p data-i18n="n1_d">Быстрые ответы по цене, размерам, цветам и наличию. Клиент присылает фото или название — получает точный ответ и оформляет заказ без ожидания продавца.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D0%B0%20%2F%20%D1%82%D0%BE%D1%87%D0%BA%D0%B8%20(%D0%94%D0%BE%D1%80%D0%B4%D0%BE%D0%B9).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D1%8E%2015%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D1%82%D0%B5%D1%81%D1%82%D0%B0." data-i18n="n_btn">Протестировать на 15 товарах →</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="card-tag" data-i18n="n2_tag">Опт и дистрибуция</span>
+              <h3 data-i18n="n2_t">Оптовики и отправка в регионы</h3>
+              <p data-i18n="n2_d">Раздельные прайсы для розницы и опта, минимальные партии, сбор заявки в таблицу и расчёт отправки в Ош, Джалал-Абад, Нарын, Иссык-Куль и Талас.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BE%D0%BF%D1%82%D0%B0%20%D0%B8%20%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2.%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D1%8E%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D0%BF%D1%80%D0%B0%D0%B9%D1%81%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%82%D0%B5%D1%81%D1%82%D0%B0." data-i18n="n_btn">Протестировать на 15 товарах →</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="card-tag" data-i18n="n3_tag">Китай · 1688 · Запчасти</span>
+              <h3 data-i18n="n3_t">Карго и закупки под заказ</h3>
+              <p data-i18n="n3_d">Приём фото/скриншотов и ссылок от клиентов, расчёт доставки по весу и объёму, статусы груза и передача сложных подборов владельцу в один клик.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%B8%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D0%BF%D0%BE%20%D0%BA%D0%B0%D1%80%D0%B3%D0%BE%20%2F%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%D0%BC%20%D0%B8%D0%B7%20%D0%9A%D0%B8%D1%82%D0%B0%D1%8F." data-i18n="n_btn">Протестировать на 15 товарах →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="demo_title">Как TIZGIN работает в реальном чате</h2>
+          <p data-i18n="demo_sub">Переключайте сценарии и язык (RU / KG) — посмотрите, как система отвечает строго по прайсу, принимает фото и вовремя подключает вас.</p>
+        </div>
+
+        <div class="demo-wrap">
+          <div class="scenario-tabs">
+            <button type="button" class="scenario-btn active" data-scene="dordoi">
+              <strong data-i18n="sc1_t">1. Магазин / Дордой: цена и остаток</strong>
+              <span data-i18n="sc1_d">Проверка наличия по таблице, розница/опт и оформление доставки</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scene="photo">
+              <strong data-i18n="sc2_t">2. Клиент прислал фото товара / кабеля</strong>
+              <span data-i18n="sc2_d">Фиксация фото, уточнение задачи и передача карточки владельцу</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scene="cargo">
+              <strong data-i18n="sc3_t">3. Опт, регионы и карго-расчёт</strong>
+              <span data-i18n="sc3_d">Расчёт партии, веса и отправки в регион без ошибок</span>
+            </button>
+          </div>
+
+          <div class="chat-box">
+            <div class="chat-header">
+              <div>
+                <strong>TIZGIN Assistant</strong>
+                <div class="chat-status" id="chatSubtitle">Связано с Google Sheets · Без выдумок</div>
+              </div>
+              <span class="brand-badge" id="chatLangBadge">RU</span>
+            </div>
+            <div class="chat-body" id="chatBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="cmp_title">Почему TIZGIN, а не дорогая CRM или шаблонный ИИ-бот</h2>
+          <p data-i18n="cmp_sub">На рынке Бишкека много предложений: от тяжёлых CRM под ключ до конструкторов ИИ-агентов. Вот в чём практическая разница для торгового бизнеса.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_param">Критерий</th>
+                <th class="col-tizgin">TIZGIN</th>
+                <th data-i18n="th_ai">Шаблонные AI-боты</th>
+                <th data-i18n="th_crm">Внедрение CRM / IT-студии</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r1_c1">Проверка до оплаты</td>
+                <td class="col-tizgin"><span class="badge-good" data-i18n="r1_c2">Бесплатный тест на 15 ваших товарах за 24 часа</span></td>
+                <td data-i18n="r1_c3">Общее демо на чужом примере</td>
+                <td data-i18n="r1_c4">Платный аудит или предоплата по ТЗ</td>
+              </tr>
+              <tr>
+                <td data-i18n="r2_c1">Точность цен и остатков</td>
+                <td class="col-tizgin"><span class="badge-good" data-i18n="r2_c2">Жёсткая сверка с вашей таблицей — бот не фантазирует</span></td>
+                <td><span class="badge-warn" data-i18n="r2_c3">Может перепутать цену или пообещать товар без остатка</span></td>
+                <td data-i18n="r2_c4">Точно, но нужно вести сложный складской учёт</td>
+              </tr>
+              <tr>
+                <td data-i18n="r3_c1">Срок запуска</td>
+                <td class="col-tizgin"><span class="badge-good" data-i18n="r3_c2">5–7 дней под вашу логику</span></td>
+                <td data-i18n="r3_c3">1–3 дня по шаблону (доработка сложнее)</td>
+                <td data-i18n="r3_c4">От 3 недель до 2 месяцев</td>
+              </tr>
+              <tr>
+                <td data-i18n="r4_c1">Фото, опт, регионы и карго</td>
+                <td class="col-tizgin"><span class="badge-good" data-i18n="r4_c2">Настраивается под линейки, коробки, вес и города КР</span></td>
+                <td data-i18n="r4_c3">Лучше подходит для записи на услуги и консультаций</td>
+                <td data-i18n="r4_c4">Дорого за каждую нестандартную доработку</td>
+              </tr>
+              <tr>
+                <td data-i18n="r5_c1">Ежемесячная нагрузка</td>
+                <td class="col-tizgin"><span class="badge-good" data-i18n="r5_c2">Прозрачная оплата без «зоопарка» платных модулей</span></td>
+                <td data-i18n="r5_c3">Подписка + лимиты на сообщения/токены</td>
+                <td data-i18n="r5_c4">Лицензии CRM + оплата интеграторов</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="steps_title">Как запускаем за 4 понятных шага</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div>
+              <span class="card-tag">Шаг 1</span>
+              <h3 data-i18n="st1_t">Скидываете 15 товаров</h3>
+              <p data-i18n="st1_d">Прайс, фото или список позиций в WhatsApp — без сложных ТЗ и подготовки.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="card-tag">Шаг 2</span>
+              <h3 data-i18n="st2_t">Собираем тест за 24 часа</h3>
+              <p data-i18n="st2_d">Вы сами проверяете, как бот отвечает на вопросы по вашим ценам, остаткам и фото.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="card-tag">Шаг 3</span>
+              <h3 data-i18n="st3_t">Подключаем весь прайс</h3>
+              <p data-i18n="st3_d">За 5–7 дней связываем таблицу, мессенджер, уведомления вам и логику расчётов.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="card-tag">Шаг 4</span>
+              <h3 data-i18n="st4_t">Сопровождаем в работе</h3>
+              <p data-i18n="st4_d">Помогаем обновлять прайс и докручивать сценарии под реальные вопросы покупателей.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="pr_title">Понятные тарифы без скрытых платежей</h2>
+          <p data-i18n="pr_sub">Начинаем с бесплатного теста на 15 товарах — оплата только после того, как вы увидите систему в деле.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card price-card">
+            <div>
+              <span class="card-tag" data-i18n="p1_tag">Для точки и магазина</span>
+              <h3 data-i18n="p1_t">Старт / Розница</h3>
+              <div class="price-val">от 8 000 сом</div>
+              <div class="price-note" data-i18n="p_test">Бесплатный тест на 15 товарах</div>
+              <ul>
+                <li data-i18n="p1_l1">Ответы по прайсу и остаткам из таблицы</li>
+                <li data-i18n="p1_l2">Русский и кыргызский языки</li>
+                <li data-i18n="p1_l3">Приём фото товара и передача вам</li>
+                <li data-i18n="p1_l4">Оформление заявки на доставку</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%A1%D1%82%D0%B0%D1%80%D1%82%20%2F%20%D0%A0%D0%BE%D0%B7%D0%BD%D0%B8%D1%86%D0%B0%C2%BB%20(8%20000%20%D1%81%D0%BE%D0%BC).%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20%D1%82%D0%B5%D1%81%D1%82%D0%B0%20%D0%BD%D0%B0%2015%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%D1%85." data-i18n="p_btn">Заказать тест тарифа</a>
+          </div>
+
+          <div class="card price-card featured">
+            <div>
+              <span class="card-tag" data-i18n="p2_tag">Самый частый выбор</span>
+              <h3 data-i18n="p2_t">Опт / Регионы / Карго</h3>
+              <div class="price-val">от 18 000 сом</div>
+              <div class="price-note" data-i18n="p_test">Бесплатный тест на 15 товарах</div>
+              <ul>
+                <li data-i18n="p2_l1">Отдельные цены для розницы и оптовых партий</li>
+                <li data-i18n="p2_l2">Расчёт веса, объёма и доставки в регионы КР</li>
+                <li data-i18n="p2_l3">Сохранение заказов в Google Таблицу + уведомления</li>
+                <li data-i18n="p2_l4">Гибкая логика под линейки, коробки и предзаказы</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9E%D0%BF%D1%82%20%2F%20%D0%A0%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D1%8B%20%2F%20%D0%9A%D0%B0%D1%80%D0%B3%D0%BE%C2%BB%20(18%20000%20%D1%81%D0%BE%D0%BC).%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20%D1%82%D0%B5%D1%81%D1%82%D0%B0%20%D0%BD%D0%B0%2015%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%D1%85." data-i18n="p_btn">Заказать тест тарифа</a>
+          </div>
+
+          <div class="card price-card">
+            <div>
+              <span class="card-tag" data-i18n="p3_tag">Под нестандартный бизнес</span>
+              <h3 data-i18n="p3_t">Индивидуальная система</h3>
+              <div class="price-val" data-i18n="p3_val">По задаче</div>
+              <div class="price-note" data-i18n="p3_note">Сначала прототип — потом оплата</div>
+              <ul>
+                <li data-i18n="p3_l1">Связка WhatsApp, Telegram и Instagram</li>
+                <li data-i18n="p3_l2">Сложные калькуляторы закупок, запчастей и маршрутов</li>
+                <li data-i18n="p3_l3">Интеграция с вашими таблицами и учётом</li>
+                <li data-i18n="p3_l4">Выделенная логика на сервере без лишних подписок</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20TIZGIN.%20%D0%9E%D0%BF%D0%B8%D1%88%D1%83%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." data-i18n="p3_btn">Обсудить задачу</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="contact" style="border-bottom:none;">
+      <div class="container">
+        <div class="card" style="padding:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+            <div style="max-width:650px;">
+              <h2 style="font-size:26px;margin-bottom:8px;" data-i18n="cta_title">Отправьте 15 позиций или фото товара — покажем результат за 24 часа</h2>
+              <p data-i18n="cta_sub">Напишите в WhatsApp: разберём ваш поток заявок на русском или кыргызском и соберём живой тест именно на вашем ассортименте.</p>
+            </div>
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/996550518555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20TIZGIN%20%D0%BD%D0%B0%2015%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%D1%85.%20%D0%93%D0%BE%D1%82%D0%BE%D0%B2(%D0%B0)%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%B8%D0%BB%D0%B8%20%D1%84%D0%BE%D1%82%D0%BE." data-i18n="cta_btn">
+              Написать в WhatsApp (+996 550 518 555)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>TIZGIN</strong> — <span data-i18n="ft_desc">B2B-автоматизация торговли, прайсов, остатков и заказов · Бишкек, Кыргызстан</span>
+      </div>
+      <div>
+        WhatsApp: <a href="https://wa.me/996550518555" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">+996 550 518 555</a>
       </div>
     </div>
   </footer>
 
-  <!-- FLOATING WIDGET -->
-  <button type="button" class="fab-btn" onclick="toggleWidget()" aria-label="TIZGIN Assistant">💬</button>
-
-  <div class="widget-panel" id="tizginWidget">
-    <div class="widget-head">
-      <div>
-        <strong data-i18n="w_head">TIZGIN • Быстрый разбор</strong>
-        <div class="widget-mini" data-i18n="w_mini">Подберём решение под ваш бизнес</div>
-      </div>
-      <button type="button" class="widget-close" onclick="toggleWidget()">✕</button>
-    </div>
-    <div class="widget-body">
-      <p data-i18n="w_text">Выберите вашу задачу — подготовим сообщение в WhatsApp:</p>
-      <div class="chip-list">
-        <button type="button" class="chip" onclick="sendPreset('Магазин / Дордой — автоответы и заявки')" data-i18n="ch_1">Магазин / Дордой</button>
-        <button type="button" class="chip" onclick="sendPreset('Опт / регионы — оптовые цены и накладные')" data-i18n="ch_2">Опт и регионы</button>
-        <button type="button" class="chip" onclick="sendPreset('Карго / 1688 — расчёт веса и треки')" data-i18n="ch_3">Карго / 1688</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const caseChats = {
-      ru: [
-        { side: 'in', text: 'Здравствуйте! Плед 200×220 в наличии? Сколько стоит 10 штук в Нарын?' },
-        { side: 'out', text: 'Здравствуйте! Плед 200×220 по прайсу — 1 450 сом, опт от 10 шт — 1 280 сом. Сейчас уточню остаток на складе и отправку в Нарын.' },
-        { side: 'out', text: 'Остаток подтверждён (18 шт). Сумма за 10 шт — 12 800 сом + доставка до машины. Оформляем заявку?' }
-      ],
-      kg: [
-        { side: 'in', text: 'Саламатсызбы! 200×220 өлчөмдөгү жууркан барбы? Нарынга 10 даанасы канча болот?' },
-        { side: 'out', text: 'Саламатсызбы! 200×220 жууркан прайс боюнча 1 450 сом, 10 даанадан өйдө дүң баасы — 1 280 сом. Азыр калдыкты жана Нарынга жөнөтүүнү тактайм.' },
-        { side: 'out', text: 'Кампага 18 даана такталды. 10 даанасы — 12 800 сом + жеткирүү. Буйрутманы каттайбызбы?' }
-      ]
-    };
-
-    const i18nData = {
+    const i18n = {
       ru: {
-        nav_niches: 'Кому подходит',
-        nav_case: 'Кейс «Дордой»',
-        nav_why: 'Отличия',
-        nav_price: 'Тарифы',
-        nav_contacts: 'Контакты',
-        hero_pill: 'Бишкек и регионы КР • WhatsApp, Instagram, Telegram',
-        hero_title: 'Точный цифровой продавец в мессенджерах — без выдуманных цен и рутины',
-        hero_sub: 'Подключаем систему к вашим реальным Google Таблицам, прайсам и правилам торговли. Бот отвечает на кыргызском и русском, считает опт или доставку и передаёт готовую заявку менеджеру или продавцу.',
-        hero_cta1: 'Бесплатный тест на 15 товарах',
-        hero_cta2: 'Посмотреть пример из торговли',
-        st1_n: '3–5 дней',
-        st1_d: 'запуск системы под ключ',
-        st2_n: 'RU + KG',
-        st2_d: 'живой кыргызский и русский',
-        st3_n: '0 фантазий',
-        st3_d: 'расчёты по вашим таблицам',
-        hc_title: 'Как TIZGIN снимает рутину',
-        hc_live: '• 24/7',
-        hs1_t: 'Мгновенный ответ в мессенджере',
-        hs1_d: 'Клиент пишет из рекламы или каталога — бот быстро уточняет товар, размер, объём или город.',
-        hs2_t: 'Сверка с таблицей и точный расчёт',
-        hs2_d: 'Берёт цены и остатки из Google Таблиц, считает розницу, опт или доставку по регионам КР.',
-        hs3_t: 'Готовая заявка продавцу / на склад',
-        hs3_d: 'Формирует заявку и запрашивает подтверждение наличия до выезда клиента или отправки груза.',
-        niches_title: 'Для кого мы делаем решения',
-        niches_sub: 'Мы специализируемся на реальной торговле и логистике, где важны скорость ответа, точность цифр и порядок в заказах.',
-        n1_t: 'Магазины и точки на рынках (Дордой, Кудайберген)',
-        n1_d: 'Ковры, текстиль, одежда, обувь, автозапчасти, техника. Бот сам отвечает по размерам, расцветкам, ценам, адресу контейнера и доставке.',
-        n2_t: 'Оптовая торговля и дистрибуция',
-        n2_d: 'Приём оптовых заявок из регионов (Нарын, Ош, Каракол, Талас), оптовые градации цен, автосборка накладных и заявок без ошибок оператора.',
-        n3_t: 'Карго, байеры и доставка из Китая',
-        n3_d: 'Калькулятор веса и стоимости доставки, проверка статусов и трек-кодов, приём ссылок на выкуп с 1688/Taobao в WhatsApp и Telegram.',
-        case_pill: 'Реальный кейс • Бишкек / Рынок «Дордой»',
-        case_title: 'Как TIZGIN спасает продажи в магазинах и оптовой торговле',
-        case_sub: 'Пример того, как система работает в реальной торговле без потери заявок и путаницы в остатках.',
-        bad_title: 'Как обычно бывает без системы',
-        bad_1: 'Продавец на точке занят с покупателем — сообщения в WhatsApp и Instagram висят часами.',
-        bad_2: 'Клиент спрашивает цену, размер или доставку — пока отвечают, он покупает в другом месте.',
-        bad_3: 'Оптовые заказы и остатки путаются в тетрадях и чатах, менеджер вручную перебивает заявки.',
-        good_title: 'Как работает с TIZGIN',
-        good_1: 'Бот отвечает за секунды на русском или кыргызском и сверяет данные по таблице.',
-        good_2: 'Считает розницу, опт или доставку по заданным правилам без выдуманных цифр.',
-        good_3: 'Передаёт оформленную заявку в Telegram / таблицу и запрашивает подтверждение наличия у продавца.',
-        chat_header: 'Демо-диалог • Заказ с рынка «Дордой»',
-        chat_sub: 'Переключите язык примера:',
-        why_title: 'Почему шаблонные ИИ-агенты часто подводят в торговле',
-        why_sub: 'Мы не продаём «умную болталку» и сложную CRM — мы настраиваем точную логику под ваш реальный прайс и процессы.',
-        w1_t: 'Без выдуманных цен и остатков',
-        w1_d: 'Система опирается на ваши таблицы и правила, а спорные моменты передаёт менеджеру — без фантазий от лица магазина.',
-        w2_t: 'Настройка под ключ за 3–5 дней',
-        w2_d: 'Не нужно самому разбираться в конструкторах и настройках: собираем и запускаем под ваши товары, опт и доставку.',
-        w3_t: 'Живой кыргызский и русский',
-        w3_d: 'Грамотные ответы на двух языках, учёт региональной доставки (Нарын, Ош, регионы КР) и понятный формат заявок.',
-        price_title: 'Тарифы на запуск и сопровождение',
-        price_sub: 'Перед оплатой сборки делаем бесплатный тест на 15 позициях вашего прайса за 24 часа.',
-        p1_t: 'Старт • Магазин / Розница',
-        p1_p: 'от 8 000 сом',
-        p1_m: 'Сервер и ведение: от 2 500 сом/мес',
-        p1_d: '1 мессенджер, ответы по прайсу и остаткам из Google Таблиц на RU/KG, передача заявок продавцу.',
-        p2_t: 'Опт / Регионы / Карго',
-        p2_p: 'от 18 000 сом',
-        p2_m: 'Сервер и ведение: от 4 500 сом/мес',
-        p2_d: 'Несколько каналов, расчёт оптовых цен или веса/доставки, сборка сводок и заявок для склада/менеджера.',
-        p3_t: 'Индивидуальная система',
-        p3_p: 'По ТЗ',
-        p3_m: 'Сопровождение: по договорённости',
-        p3_d: 'Нестандартные процессы, несколько точек или складов, гибкая логика и интеграции под задачу бизнеса.',
-        p_btn: 'Заказать тест',
-        p3_btn: 'Обсудить задачу',
-        f_title: 'Бесплатный тест на 15 товарах за 24 часа',
-        f_sub: 'Напишите в WhatsApp — разберём ваш процесс и соберём рабочий пример под ваш прайс.',
-        w_head: 'TIZGIN • Быстрый разбор',
-        w_mini: 'Подберём решение под ваш бизнес',
-        w_text: 'Выберите вашу задачу — подготовим сообщение в WhatsApp:',
-        ch_1: 'Магазин / Дордой',
-        ch_2: 'Опт и регионы',
-        ch_3: 'Карго / 1688'
+        nav_niches: "Кому подходит",
+        nav_demo: "Живой пример",
+        nav_compare: "Отличия",
+        nav_pricing: "Тарифы",
+        nav_contact: "Контакты",
+        hero_eyebrow: "Бишкек · Дордой · Опт · Регионы · Карго",
+        hero_title: "Не тяжёлая CRM и не фантазирующий ИИ-бот — а точный приём заказов по вашим прайсам и остаткам",
+        hero_sub: "Автоматизируем ответы в WhatsApp и Telegram на русском и кыргызском языках. Бот сверяется с вашими таблицами, принимает фото товара, считает опт и доставку в регионы — без лишних подписок и долгих внедрений.",
+        hero_btn_main: "Проверить бесплатно на 15 товарах за 24 часа",
+        hero_btn_demo: "Посмотреть как отвечает",
+        pt1_t: "24 часа",
+        pt1_d: "Бесплатный тест на 15 позициях вашего прайса",
+        pt2_t: "5–7 дней",
+        pt2_d: "Запуск рабочей системы без ломки процессов",
+        pt3_t: "0 выдумок",
+        pt3_d: "Цены и остатки строго из вашей таблицы",
+        card_pain_title: "Знакомая ситуация в WhatsApp?",
+        pain_1: "<span>«Сколько стоит?»</span> — клиент написал в обед, ответили вечером, он уже купил у соседа.",
+        pain_2: "<span>Кидают фото товара</span> — менеджер тратит 15 минут на поиск цены, цвета и наличия на складе.",
+        pain_3: "<span>Опт и регионы</span> — нужно вручную пересчитать коробку/линейку и отправку в Ош, Нарын или Каракол.",
+        pain_4: "<span>Обычный ИИ-бот врёт</span> — путает цены, обещает товар, которого нет, и портит репутацию.",
+        card_pain_btn: "Разобрать мою задачу в WhatsApp",
+        niches_title: "Сделано для реальной торговли, а не для абстрактных «воронок»",
+        niches_sub: "Мы сами работали с оптом, региональными поставками и закупками — поэтому настраиваем логику под ваши реальные таблицы, артикулы и условия доставки.",
+        n1_tag: "Точки и розница · Дордой",
+        n1_t: "Магазины и контейнеры",
+        n1_d: "Быстрые ответы по цене, размерам, цветам и наличию. Клиент присылает фото или название — получает точный ответ и оформляет заказ без ожидания продавца.",
+        n2_tag: "Опт и дистрибуция",
+        n2_t: "Оптовики и отправка в регионы",
+        n2_d: "Раздельные прайсы для розницы и опта, минимальные партии, сбор заявки в таблицу и расчёт отправки в Ош, Джалал-Абад, Нарын, Иссык-Куль и Талас.",
+        n3_tag: "Китай · 1688 · Запчасти",
+        n3_t: "Карго и закупки под заказ",
+        n3_d: "Приём фото/скриншотов и ссылок от клиентов, расчёт доставки по весу и объёму, статусы груза и передача сложных подборов владельцу в один клик.",
+        n_btn: "Протестировать на 15 товарах →",
+        demo_title: "Как TIZGIN работает в реальном чате",
+        demo_sub: "Переключайте сценарии и язык (RU / KG) — посмотрите, как система отвечает строго по прайсу, принимает фото и вовремя подключает вас.",
+        sc1_t: "1. Магазин / Дордой: цена и остаток",
+        sc1_d: "Проверка наличия по таблице, розница/опт и оформление доставки",
+        sc2_t: "2. Клиент прислал фото товара / кабеля",
+        sc2_d: "Фиксация фото, уточнение задачи и передача карточки владельцу",
+        sc3_t: "3. Опт, регионы и карго-расчёт",
+        sc3_d: "Расчёт партии, веса и отправки в регион без ошибок",
+        cmp_title: "Почему TIZGIN, а не дорогая CRM или шаблонный ИИ-бот",
+        cmp_sub: "На рынке Бишкека много предложений: от тяжёлых CRM под ключ до конструкторов ИИ-агентов. Вот в чём практическая разница для торгового бизнеса.",
+        th_param: "Критерий",
+        th_ai: "Шаблонные AI-боты",
+        th_crm: "Внедрение CRM / IT-студии",
+        r1_c1: "Проверка до оплаты",
+        r1_c2: "Бесплатный тест на 15 ваших товарах за 24 часа",
+        r1_c3: "Общее демо на чужом примере",
+        r1_c4: "Платный аудит или предоплата по ТЗ",
+        r2_c1: "Точность цен и остатков",
+        r2_c2: "Жёсткая сверка с вашей таблицей — бот не фантазирует",
+        r2_c3: "Может перепутать цену или пообещать товар без остатка",
+        r2_c4: "Точно, но нужно вести сложный складской учёт",
+        r3_c1: "Срок запуска",
+        r3_c2: "5–7 дней под вашу логику",
+        r3_c3: "1–3 дня по шаблону (доработка сложнее)",
+        r3_c4: "От 3 недель до 2 месяцев",
+        r4_c1: "Фото, опт, регионы и карго",
+        r4_c2: "Настраивается под линейки, коробки, вес и города КР",
+        r4_c3: "Лучше подходит для записи на услуги и консультаций",
+        r4_c4: "Дорого за каждую нестандартную доработку",
+        r5_c1: "Ежемесячная нагрузка",
+        r5_c2: "Прозрачная оплата без «зоопарка» платных модулей",
+        r5_c3: "Подписка + лимиты на сообщения/токены",
+        r5_c4: "Лицензии CRM + оплата интеграторов",
+        steps_title: "Как запускаем за 4 понятных шага",
+        st1_t: "Скидываете 15 товаров",
+        st1_d: "Прайс, фото или список позиций в WhatsApp — без сложных ТЗ и подготовки.",
+        st2_t: "Собираем тест за 24 часа",
+        st2_d: "Вы сами проверяете, как бот отвечает на вопросы по вашим ценам, остаткам и фото.",
+        st3_t: "Подключаем весь прайс",
+        st3_d: "За 5–7 дней связываем таблицу, мессенджер, уведомления вам и логику расчётов.",
+        st4_t: "Сопровождаем в работе",
+        st4_d: "Помогаем обновлять прайс и докручивать сценарии под реальные вопросы покупателей.",
+        pr_title: "Понятные тарифы без скрытых платежей",
+        pr_sub: "Начинаем с бесплатного теста на 15 товарах — оплата только после того, как вы увидите систему в деле.",
+        p1_tag: "Для точки и магазина",
+        p1_t: "Старт / Розница",
+        p_test: "Бесплатный тест на 15 товарах",
+        p1_l1: "Ответы по прайсу и остаткам из таблицы",
+        p1_l2: "Русский и кыргызский языки",
+        p1_l3: "Приём фото товара и передача вам",
+        p1_l4: "Оформление заявки на доставку",
+        p2_tag: "Самый частый выбор",
+        p2_t: "Опт / Регионы / Карго",
+        p2_l1: "Отдельные цены для розницы и оптовых партий",
+        p2_l2: "Расчёт веса, объёма и доставки в регионы КР",
+        p2_l3: "Сохранение заказов в Google Таблицу + уведомления",
+        p2_l4: "Гибкая логика под линейки, коробки и предзаказы",
+        p3_tag: "Под нестандартный бизнес",
+        p3_t: "Индивидуальная система",
+        p3_val: "По задаче",
+        p3_note: "Сначала прототип — потом оплата",
+        p3_l1: "Связка WhatsApp, Telegram и Instagram",
+        p3_l2: "Сложные калькуляторы закупок, запчастей и маршрутов",
+        p3_l3: "Интеграция с вашими таблицами и учётом",
+        p3_l4: "Выделенная логика на сервере без лишних подписок",
+        p_btn: "Заказать тест тарифа",
+        p3_btn: "Обсудить задачу",
+        cta_title: "Отправьте 15 позиций или фото товара — покажем результат за 24 часа",
+        cta_sub: "Напишите в WhatsApp: разберём ваш поток заявок на русском или кыргызском и соберём живой тест именно на вашем ассортименте.",
+        cta_btn: "Написать в WhatsApp (+996 550 518 555)",
+        ft_desc: "B2B-автоматизация торговли, прайсов, остатков и заказов · Бишкек, Кыргызстан"
       },
       kg: {
-        nav_niches: 'Кимге ылайыктуу',
-        nav_case: '«Дордой» кейси',
-        nav_why: 'Айырмасы',
-        nav_price: 'Тарифтер',
-        nav_contacts: 'Байланыш',
-        hero_pill: 'Бишкек жана аймактар • WhatsApp, Instagram, Telegram',
-        hero_title: 'Мессенджерлердеги так санарип сатуучу — ойдон чыгарылган баа жана убаракерчиликсиз',
-        hero_sub: 'Системаны сиздин чыныгы Google Таблицаларыңызга, прайс-баракчаңызга жана соода эрежелериңизге туташтырабыз. Бот кыргыз жана орус тилдеринде жооп берип, дүң бааны же жеткирүүнү эсептеп, даяр буйрутманы өткөрүп берет.',
-        hero_cta1: '15 товарга бекер тест',
-        hero_cta2: 'Соодадан мисал көрүү',
-        st1_n: '3–5 күн',
-        st1_d: 'ачкычка тапшыруу менен ишке киргизүү',
-        st2_n: 'RU + KG',
-        st2_d: 'таза кыргыз жана орус тилдери',
-        st3_n: '0 божомол',
-        st3_d: 'эсептер сиздин таблица боюнча',
-        hc_title: 'TIZGIN күнүмдүк түйшүктү кантип азайтат',
-        hc_live: '• 24/7',
-        hs1_t: 'Мессенджерде тез жооп',
-        hs1_d: 'Кардар жарнамадан же каталогдон жазат — бот товарын, өлчөмүн, көлөмүн же шаарын тактайт.',
-        hs2_t: 'Таблица менен текшерүү жана так эсеп',
-        hs2_d: 'Бааны жана калдыкты Google Таблицадан алып, чекене, дүң же аймактарга жеткирүүнү эсептейт.',
-        hs3_t: 'Сатуучуга / кампага даяр буйрутма',
-        hs3_d: 'Буйрутманы чогултуп, кардар чыга электе же жүк жөнөтүлөрдө бар-жогун тактоону сурайт.',
-        niches_title: 'Кимдер үчүн чечим курабыз',
-        niches_sub: 'Жооптун ылдамдыгы, сандардын тактыгы жана буйрутмадагы тартип маанилүү болгон чыныгы соода жана логистика менен иштейбиз.',
-        n1_t: 'Базардагы дүкөндөр жана чекиттер (Дордой, Кудайберген)',
-        n1_d: 'Килем, текстиль, кийим, бут кийим, унаа тетиктери, техника. Бот өлчөмү, өңү, баасы, контейнердин дареги жана жеткирүү боюнча жооп берет.',
-        n2_t: 'Дүң соода жана дистрибуция',
-        n2_d: 'Аймактардан (Нарын, Ош, Каракол, Талас) дүң буйрутмаларды кабыл алуу, дүң баалар, оператордун катасыз даяр тизмеси.',
-        n3_t: 'Карго, байерлер жана Кытайдан жеткирүү',
-        n3_d: 'Салмак жана жеткирүү калькулятору, трек-коддорду жана статусту текшерүү, 1688/Taobao шилтемелерин WhatsApp жана Telegram аркылуу кабыл алуу.',
-        case_pill: 'Чыныгы кейс • Бишкек / «Дордой» базары',
-        case_title: 'TIZGIN дүкөндөрдө жана дүң соодада сатууну кантип сактайт',
-        case_sub: 'Буйрутманы жоготпой, калдыкта адашпай чыныгы соодада кандай иштей турганынын мисалы.',
-        bad_title: 'Системасыз адатта кандай болот',
-        bad_1: 'Чекиттеги сатуучу кардар менен алек — WhatsApp жана Instagramдагы каттар сааттап туруп калат.',
-        bad_2: 'Кардар баасын, өлчөмүн же жеткирүүсүн сурагыча — башка жактан алып кетет.',
-        bad_3: 'Дүң буйрутмалар жана калдыктар дептер-чаттарда чаташып, менеджер кол менен терет.',
-        good_title: 'TIZGIN менен кандай иштейт',
-        good_1: 'Бот орус же кыргыз тилинде бир нече секундда жооп берип, таблица боюнча текшерет.',
-        good_2: 'Чекене, дүң бааны же жеткирүүнү берилген эреже менен ойдон чыгарбай эсептейт.',
-        good_3: 'Даяр буйрутманы Telegram / таблицага өткөрүп, сатуучудан бар-жогун тактоону сурайт.',
-        chat_header: 'Демо-диалог • «Дордой» базарынан буйрутма',
-        chat_sub: 'Мисалдын тилин тандаңыз:',
-        why_title: 'Шаблондук ИИ-агенттер соодада эмне үчүн жаңылышат?',
-        why_sub: 'Биз жөн гана «сүйлөшүүчү бот» же татаал CRM сатпайбыз — сиздин прайска жана процесске так логика курабыз.',
-        w1_t: 'Ойдон чыгарылган баа жана калдык жок',
-        w1_d: 'Система сиздин таблицаларга таянат, тактоону талап кылган учурду менеджерге берет.',
-        w2_t: '3–5 күндө ачкычка тапшыруу менен',
-        w2_d: 'Конструкторду өзүңүз жөндөп убакыт коротпойсуз: товарыңызга, дүң соодага жана жеткирүүгө ылайыктап чогултабыз.',
-        w3_t: 'Таза кыргыз жана орус тилдери',
-        w3_d: 'Эки тилде сабаттуу жооп, аймактарга жеткирүүнү (Нарын, Ош, аймактар) эсептөө жана түшүнүктүү буйрутма.',
-        price_title: 'Ишке киргизүү жана тейлөө тарифтери',
-        price_sub: 'Чогултууну төлөөдөн мурун прайстагы 15 товарга 24 саатта бекер тест жасап беребиз.',
-        p1_t: 'Старт • Дүкөн / Чекене',
-        p1_p: '8 000 сомдон',
-        p1_m: 'Сервер жана тейлөө: айына 2 500 сомдон',
-        p1_d: '1 мессенджер, Google Таблицадан прайс/калдык боюнча жооп (RU/KG), буйрутманы сатуучуга берүү.',
-        p2_t: 'Дүң соода / Аймактар / Карго',
-        p2_p: '18 000 сомдон',
-        p2_m: 'Сервер жана тейлөө: айына 4 500 сомдон',
-        p2_d: 'Бир нече канал, дүң бааны же салмак/жеткирүүнү эсептөө, кампа/менеджерге даяр тизме.',
-        p3_t: 'Жекече система',
-        p3_p: 'ТЗ боюнча',
-        p3_m: 'Тейлөө: макулдашуу боюнча',
-        p3_d: 'Өзгөчө процесстер, бир нече чекит же кампа, бизнестин талабына жараша интеграциялар.',
-        p_btn: 'Тестке жазылуу',
-        p3_btn: 'Тапшырманы талкуулоо',
-        f_title: '15 товарга 24 саатта бекер тест',
-        f_sub: 'WhatsAppка жазыңыз — ишиңизди талдап, прайсыңызга ылайык иштеген мисал даярдап беребиз.',
-        w_head: 'TIZGIN • Тез талдоо',
-        w_mini: 'Бизнесиңизге ылайык чечим тандайбыз',
-        w_text: 'Багытыңызды тандаңыз — WhatsAppка билдирүү даярдайбыз:',
-        ch_1: 'Дүкөн / Дордой',
-        ch_2: 'Дүң жана аймактар',
-        ch_3: 'Карго / 1688'
+        nav_niches: "Кимдерге ылайыктуу",
+        nav_demo: "Жандуу мисал",
+        nav_compare: "Айырмачылык",
+        nav_pricing: "Тарифтер",
+        nav_contact: "Байланыш",
+        hero_eyebrow: "Бишкек · Дордой · Дүң соода · Аймактар · Карго",
+        hero_title: "Оор CRM эмес жана ойдон чыгарган AI-бот эмес — прайс менен калдык боюнча так буйрутма кабыл алуу",
+        hero_sub: "WhatsApp жана Telegram'да кыргыз жана орус тилдеринде жоопторду автоматташтырабыз. Бот сиздин таблицадан бааны тактайт, товардын сүрөтүн кабыл алат, дүң жана аймактарга жеткирүүнү эсептейт.",
+        hero_btn_main: "24 саатта 15 товардан бекер текшерүү",
+        hero_btn_demo: "Кантип жооп берерин көрүү",
+        pt1_t: "24 саат",
+        pt1_d: "Прайстагы 15 позиция боюнча бекер тест",
+        pt2_t: "5–7 күн",
+        pt2_d: "Иш процессин бузбай системаны ишке киргизүү",
+        pt3_t: "0 калп",
+        pt3_d: "Баалар жана калдыктар так сиздин таблицадан",
+        card_pain_title: "WhatsApp'тагы тааныш көрүнүшпү?",
+        pain_1: "<span>«Канча турат?»</span> — кардар түштө жазган, кечинде жооп бердиңиз, ал кошунадан алып кетти.",
+        pain_2: "<span>Товардын сүрөтүн жиберишет</span> — менеджер баасын жана кампада бар-жогун 15 мүнөт издейт.",
+        pain_3: "<span>Дүң жана аймактар</span> — куту/линейканы жана Ош, Нарын, Караколго жөнөтүүнү кол менен эсептөө кыйын.",
+        pain_4: "<span>Жөнөкөй AI-бот адашат</span> — бааларды алмаштырып, жок товарды убада кылып коёт.",
+        card_pain_btn: "WhatsApp аркылуу милдетти талкуулоо",
+        niches_title: "Абстракттуу «воронкалар» үчүн эмес, реалдуу соода үчүн жасалган",
+        niches_sub: "Биз өзүбүз дүң соода, аймактарга жеткирүү жана сатып алуулар менен иштегенбиз — ошондуктан логиканы сиздин таблица жана шарттарга ылайык курабыз.",
+        n1_tag: "Түйүндөр жана чекене · Дордой",
+        n1_t: "Дүкөндөр жана контейнерлер",
+        n1_d: "Баа, өлчөм, түс жана калдык боюнча тез жооптор. Кардар сүрөт же аталыш жиберет — так жооп алып, буйрутма берет.",
+        n2_tag: "Дүң соода жана дистрибуция",
+        n2_t: "Дүң сатуучулар жана аймактар",
+        n2_d: "Чекене жана дүң баалар бөлөк эсептелет, буйрутма таблицага түшөт, Ош, Жалал-Абад, Нарын, Ысык-Көл, Таласка жөнөтүү эсептелет.",
+        n3_tag: "Кытай · 1688 · Запчасттар",
+        n3_t: "Карго жана буйрутма менен алып келүү",
+        n3_d: "Кардардан сүрөт/скриншот жана шилтеме кабыл алуу, салмак/көлөм боюнча эсептөө жана татаал суроолорду ээсине өткөрүү.",
+        n_btn: "15 товардан сынап көрүү →",
+        demo_title: "TIZGIN реалдуу чатта кантип иштейт",
+        demo_sub: "Сценарийлерди жана тилди (RU / KG) которуп көрүңүз — система прайс боюнча так жооп берип, сүрөттү кабыл алат.",
+        sc1_t: "1. Дүкөн / Дордой: баа жана калдык",
+        sc1_d: "Таблица боюнча текшерүү, чекене/дүң жана жеткирүүнү тариздөө",
+        sc2_t: "2. Кардар товардын / кабелдин сүрөтүн жиберди",
+        sc2_d: "Сүрөттү каттоо, суроону тактоо жана ээсине билдирүү",
+        sc3_t: "3. Дүң соода, аймактар жана карго эсеби",
+        sc3_d: "Партияны, салмакты жана аймакка жөнөтүүнү катасыз эсептөө",
+        cmp_title: "Эмне үчүн оор CRM же шаблон AI-бот эмес, TIZGIN?",
+        cmp_sub: "Бишкек рыногунда сунуштар көп: оор CRM'ден баштап AI-конструкторлорго чейин. Соода бизнеси үчүн реалдуу айырмасы мына ушунда.",
+        th_param: "Критерий",
+        th_ai: "Шаблон AI-боттор",
+        th_crm: "CRM киргизүү / IT-студиялар",
+        r1_c1: "Төлөмгө чейин текшерүү",
+        r1_c2: "24 саатта 15 товарыңыздан бекер тест",
+        r1_c3: "Башка мисалдагы жалпы демо",
+        r1_c4: "Акы төлөнүүчү аудит же алдын ала төлөм",
+        r2_c1: "Баа жана калдык тактыгы",
+        r2_c2: "Сиздин таблица менен так салыштыруу — ойдон чыгарбайт",
+        r2_c3: "Бааны алмаштырып же жок товарды убада кылышы мүмкүн",
+        r2_c4: "Так, бирок татаал кампа эсебин жүргүзүү керек",
+        r3_c1: "Ишке киргизүү мөөнөтү",
+        r3_c2: "Сиздин логикага ылайык 5–7 күн",
+        r3_c3: "Шаблон боюнча 1–3 күн (өзгөртүү кыйын)",
+        r3_c4: "3 жумадан 2 айга чейин",
+        r4_c1: "Сүрөт, дүң, аймактар жана карго",
+        r4_c2: "Линейка, куту, салмак жана КР шаарларына ылайыкталат",
+        r4_c3: "Көбүнчө кызматтарга жазылуу үчүн ылайыктуу",
+        r4_c4: "Ар бир кошумча функция кымбатка турат",
+        r5_c1: "Ай сайын чыгым",
+        r5_c2: "Ашыкча төлөм модулдары жок ачык баа",
+        r5_c3: "Жазылуу + билдирүү лимиттери",
+        r5_c4: "CRM лицензиялары + интеграторлордун акысы",
+        steps_title: "4 түшүнүктүү кадам менен ишке киргизебиз",
+        st1_t: "15 товар жибересиз",
+        st1_d: "WhatsApp'ка прайс, сүрөт же тизме жибересиз — татаал ТЗ кереги жок.",
+        st2_t: "24 саатта тест чогултабыз",
+        st2_d: "Бот сиздин баа, калдык жана сүрөт боюнча кантип жооп берерин өзүңүз текшересиз.",
+        st3_t: "Толук прайсты кошобуз",
+        st3_d: "5–7 күндө таблица, мессенджер, билдирүүлөр жана эсептөө логикасын байлайбыз.",
+        st4_t: "Иш учурунда колдойбуз",
+        st4_d: "Прайсты жаңылоого жана кардарлардын суроолоруна жараша жакшыртууга жардам беребиз.",
+        pr_title: "Жашыруун төлөмдөрү жок түшүнүктүү тарифтер",
+        pr_sub: "15 товардан бекер тесттен баштайбыз — төлөм системаны иш жүзүндө көргөндөн кийин гана.",
+        p1_tag: "Түйүн жана дүкөн үчүн",
+        p1_t: "Старт / Чекене",
+        p_test: "15 товардан бекер тест",
+        p1_l1: "Таблицадагы прайс жана калдык боюнча жооптор",
+        p1_l2: "Кыргыз жана орус тилдери",
+        p1_l3: "Товардын сүрөтүн кабыл алуу жана сизге өткөрүү",
+        p1_l4: "Жеткирүүгө буйрутманы тариздөө",
+        p2_tag: "Эң көп тандалган тариф",
+        p2_t: "Дүң / Аймактар / Карго",
+        p2_l1: "Чекене жана дүң партиялар үчүн өзүнчө баалар",
+        p2_l2: "Салмак, көлөм жана КР аймактарына жеткирүү эсеби",
+        p2_l3: "Буйрутмаларды Google Таблицага сактоо + билдирүү",
+        p2_l4: "Линейка, куту жана алдын ала буйрутма логикасы",
+        p3_tag: "Өзгөчө бизнес үчүн",
+        p3_t: "Жеке система",
+        p3_val: "Милдетке жараша",
+        p3_note: "Алгач прототип — анан төлөм",
+        p3_l1: "WhatsApp, Telegram жана Instagram байланышы",
+        p3_l2: "Сатып алуу, запчаст жана маршрут калькуляторлору",
+        p3_l3: "Сиздин таблица жана эсеп менен интеграция",
+        p3_l4: "Ашыкча жазылуусу жок сервердеги өзүнчө логика",
+        p_btn: "Тарифтин тестин буйрутма кылуу",
+        p3_btn: "Милдетти талкуулоо",
+        cta_title: "15 позиция же товардын сүрөтүн жибериңиз — 24 саатта жыйынтыкты көрсөтөбүз",
+        cta_sub: "WhatsApp'ка жазыңыз: кыргыз же орус тилиндеги суроо-талаптарыңызды талдап, сиздин ассортиментте жандуу тест чогултабыз.",
+        cta_btn: "WhatsApp'ка жазуу (+996 550 518 555)",
+        ft_desc: "Соода, прайс, калдык жана буйрутмаларды B2B-автоматташтыруу · Бишкек, Кыргызстан"
       }
     };
 
-    let currentLang = 'ru';
-
-    function switchCaseLang(lang) {
-      const box = document.getElementById('caseChatBody');
-      const btnRu = document.getElementById('btnCaseRu');
-      const btnKg = document.getElementById('btnCaseKg');
-      if (!box) return;
-
-      if (btnRu && btnKg) {
-        btnRu.classList.toggle('active', lang === 'ru');
-        btnKg.classList.toggle('active', lang === 'kg');
+    const scenes = {
+      dordoi: {
+        ru: [
+          { role: "client", text: "Салам! Модель K-204 есть в наличии? Сколько стоит розница и если взять 2 линейки?" },
+          { role: "bot", text: "Здравствуйте! Проверил по актуальной таблице:\n• Модель K-204 (чёрный, беж) — в наличии.\n• Розница: 1 450 сом.\n• Опт (от 2 линеек / 10 шт): 1 120 сом за шт.\nОформить заказ по Бишкеку или отправку в регион?" },
+          { role: "client", text: "Возьму 2 линейки чёрного цвета, отправка в Ош." },
+          { role: "system", text: "Заявка #1048 записана в Google Таблицу · Владельцу отправлено уведомление" }
+        ],
+        kg: [
+          { role: "client", text: "Салам! K-204 модели барбы? Чекене канча, 2 линейка алсам канчадан болот?" },
+          { role: "bot", text: "Саламатсызбы! Актуалдуу таблицадан текшердим:\n• Модель K-204 (кара, беж) — кампада бар.\n• Чекене баасы: 1 450 сом.\n• Дүң баасы (2 линейкадан / 10 даанадан баштап): 1 120 сом.\nБишкек боюнча жеткирелиби же аймакка жөнөтөлүбү?" },
+          { role: "client", text: "Кара түстөн 2 линейка алам, Ошко жөнөтүү керек." },
+          { role: "system", text: "Буйрутма #1048 Google Таблицага түштү · Ээсине билдирүү жөнөтүлдү" }
+        ]
+      },
+      photo: {
+        ru: [
+          { role: "client", text: "📷 [Фото аудиокабеля 3.5 мм -> 2x XLR]\nЕсть такой кабель 3 метра и сколько стоит?" },
+          { role: "bot", text: "Фото получил, спасибо! Позиция требует точной проверки по разъёму и длине.\nУточните, пожалуйста:\n1. Нужна розница или партия?\n2. Подойдёт ли аналог, если 3 м закончились?" },
+          { role: "client", text: "Нужно 4 штуки для студии, желательно оригинал 3 м." },
+          { role: "system", text: "Запрос с фото передан владельцу в WhatsApp с карточкой клиента — без выдуманных ответов" }
+        ],
+        kg: [
+          { role: "client", text: "📷 [Аудиокабель 3.5 мм -> 2x XLR сүрөтү]\nУшундай кабель 3 метр барбы, канча турат?" },
+          { role: "bot", text: "Сүрөттү кабыл алдым, рахмат! Бул позицияны узундугу жана разъем боюнча такташ керек.\nТактап коёсузбу:\n1. Чекене керекпи же бир нече даанабы?\n2. 3 м түгөнүп калса, аналогу болобу?" },
+          { role: "client", text: "Студияга 4 даана керек, мүмкүн болсо 3 м оригинал." },
+          { role: "system", text: "Сүрөттүү суроо ээсине WhatsApp аркылуу өткөрүлдү — так жооп берүү үчүн" }
+        ]
+      },
+      cargo: {
+        ru: [
+          { role: "client", text: "Здравствуйте! С 1688 товар 18 кг, объём 0.08 м³ до Бишкека, сколько выйдет доставка?" },
+          { role: "bot", text: "Здравствуйте! По вашему тарифу карго:\n• Расчёт по весу (18 кг × 3.2$): 57.6$\n• Прибытие в Бишкек: 9–12 дней с момента приёмки на складе в Иу.\nЗаписать трек-код или отправить контакт менеджера для выкупа?" },
+          { role: "client", text: "Отлично, вот ссылка на 1688 для выкупа." },
+          { role: "system", text: "Расчёт и ссылка сохранены в реестр заявок · Уведомление отправлено" }
+        ],
+        kg: [
+          { role: "client", text: "Саламатсызбы! 1688ден 18 кг товар, көлөмү 0.08 м³ Бишкекке чейин канча болот?" },
+          { role: "bot", text: "Саламатсызбы! Карго тарифи боюнча:\n• Салмак боюнча эсеп (18 кг × 3.2$): 57.6$\n• Бишкекке келүү мөөнөтү: Иу кампасына түшкөндөн кийин 9–12 күн.\nТрек-кодду каттайлыбы же сатып алуу үчүн менеджерди кошолубу?" },
+          { role: "client", text: "Жакшы, мына 1688 шилтемеси." },
+          { role: "system", text: "Эсеп жана шилтеме реестрге сакталды · Билдирүү жөнөтүлдү" }
+        ]
       }
+    };
 
-      const messages = caseChats[lang] || caseChats.ru;
-      box.innerHTML = messages.map(m =>
-        `<div class="msg ${m.side}">${m.text}</div>`
-      ).join('');
+    let currentLang = "ru";
+    let currentScene = "dordoi";
+
+    function renderChat() {
+      const chatBody = document.getElementById("chatBody");
+      const badge = document.getElementById("chatLangBadge");
+      const subtitle = document.getElementById("chatSubtitle");
+      badge.textContent = currentLang.toUpperCase();
+      subtitle.textContent = currentLang === "ru"
+        ? "Связано с Google Sheets · Без выдумок"
+        : "Google Sheets менен байланышкан · Калпсыз";
+
+      const items = scenes[currentScene][currentLang];
+      chatBody.innerHTML = items.map(item => {
+        const textHtml = item.text.replace(/\n/g, "<br>");
+        return `<div class="msg ${item.role}">${textHtml}</div>`;
+      }).join("");
     }
 
-    function setLang(lang) {
+    function applyLanguage(lang) {
       currentLang = lang;
-      const topRu = document.getElementById('topBtnRu');
-      const topKg = document.getElementById('topBtnKg');
-      if (topRu && topKg) {
-        topRu.classList.toggle('active', lang === 'ru');
-        topKg.classList.toggle('active', lang === 'kg');
-      }
+      document.documentElement.lang = lang;
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18nData[lang] && i18nData[lang][key]) {
-          el.textContent = i18nData[lang][key];
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang] && i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
         }
       });
 
-      switchCaseLang(lang);
+      renderChat();
     }
 
-    function toggleWidget() {
-      const panel = document.getElementById('tizginWidget');
-      if (panel) panel.classList.toggle('open');
-    }
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
 
-    function sendPreset(topic) {
-      const msg = encodeURIComponent(`Здравствуйте! Нужен бесплатный тест TIZGIN: ${topic}`);
-      window.open(`https://wa.me/996550518555?text=${msg}`, '_blank', 'noopener');
-    }
+    document.querySelectorAll(".scenario-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".scenario-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentScene = btn.dataset.scene;
+        renderChat();
+      });
+    });
 
-    switchCaseLang('ru');
+    renderChat();
   </script>
 </body>
 </html>
